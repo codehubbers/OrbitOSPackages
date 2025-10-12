@@ -1,0 +1,11 @@
+{
+  "id": "orbit-terminal",
+  "name": "Orbit Terminal",
+  "version": "1.0.0",
+  "description": "A mysterious terminal interface with hidden secrets",
+  "author": "OrbitOS Team",
+  "icon": "🔒",
+  "main": "App.jsx",
+  "permissions": ["ui"],
+  "category": "utility"
+}
