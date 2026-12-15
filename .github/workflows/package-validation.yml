@@ -9,12 +9,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The validator diffs the PR merge commit against its first parent.
+          fetch-depth: 2
       
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '18'
           
+      - name: Verify schema and checkout prerequisites
+        run: |
+          node --test scripts/schema-preflight.test.cjs
+          node scripts/schema-preflight.cjs
+          git rev-parse --verify HEAD^1
+
       - name: Install dependencies
         run: npm install ajv
         
